@@ -1,0 +1,17 @@
+2026-12-20 20:28:52,479 Ошибка · FileNotFoundError: [WinError 2] Не удается найти указанный файл
+2026-12-20 20:29:05,528 Ошибка · FileNotFoundError: [WinError 2] Не удается найти указанный файл
+2026-12-20 20:30:22,586 Ошибка · FileNotFoundError: [WinError 2] Не удается найти указанный файл
+2026-12-20 20:32:17,159 Ошибка · FileNotFoundError: [WinError 2] Не удается найти указанный файл
+2026-12-20 20:32:23,290 Ошибка · FileNotFoundError: [WinError 2] Не удается найти указанный файл
+2026-12-20 20:32:34,635 Ошибка · FileNotFoundError: [WinError 2] Не удается найти указанный файл
+2026-12-20 20:34:45,295 Ошибка · Не найден Node.js (node.exe). Установите с https://nodejs.org/ и отметьте Add to PATH, либо положите node\node.exe рядом со скриптами. Искали: C:\Users\kroko\Desktop\обнова\Partici\node\node.exe и ком
+2026-12-20 20:47:01,642 Остановлено
+2026-12-20 20:53:33,977 From C:\Users\kroko\AppData\Local\Programs\Python\Python311\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2026-12-20 20:57:54,396 Остановлено
+2026-12-20 21:04:50,523 TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+2026-12-20 21:04:51,715 From C:\Users\kroko\AppData\Local\Programs\Python\Python311\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2026-12-20 21:09:59,430 Остановлено
+2026-12-20 21:26:24,332 Остановлено
+2026-12-20 21:27:25,562 Остановлено

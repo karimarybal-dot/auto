@@ -1,0 +1,44 @@
+﻿using System;
+using System.IO;
+using System.IO.Compression;
+using System.Diagnostics;
+using System.Reflection;
+using System.Windows.Forms;
+using System.Threading;
+[assembly: AssemblyTitle("ParticipantLab Lite")]
+[assembly: AssemblyVersion("1.0.0.0")]
+class Launcher {
+ [STAThread] static void Main() {
+ try {
+  string dir=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"ParticipantLab-Data");
+  string runtime=Path.Combine(dir,"lite-vk-runtime");
+  Directory.CreateDirectory(dir);
+  using(var guard=new FileStream(Path.Combine(dir,"running.lock"),FileMode.OpenOrCreate,FileAccess.Write,FileShare.None)){
+   if (!File.Exists(Path.Combine(runtime,"installed")) || !File.Exists(Path.Combine(runtime,"pythonw.exe"))) {
+    MessageBox.Show("Сначала запустите исходный ParticipantLab-VK4.exe в этой папке и закройте его.","ParticipantLab");
+    return;
+   }
+   using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("app.zip"))
+   using(var zip=new ZipArchive(stream,ZipArchiveMode.Read)){
+    foreach(var item in zip.Entries) {
+     bool settings=item.Name.EndsWith(".json");
+     string path=Path.Combine(settings?dir:runtime,item.Name);
+     if(!settings || !File.Exists(path))item.ExtractToFile(path,true);
+    }
+   }
+   var start=new ProcessStartInfo(Path.Combine(runtime,"pythonw.exe"),"-E -s -B app.py");
+   start.UseShellExecute=false;
+   start.CreateNoWindow=true;
+   start.WorkingDirectory=runtime;
+   start.EnvironmentVariables["TCL_LIBRARY"]="tcl/tcl8.6";
+   start.EnvironmentVariables["TK_LIBRARY"]="tcl/tk8.6";
+   start.EnvironmentVariables.Remove("NODE_OPTIONS");
+   start.EnvironmentVariables.Remove("NODE_PATH");
+   using(var proc=Process.Start(start)){
+    proc.WaitForExit();
+    if(proc.ExitCode!=0)MessageBox.Show("Ошибка запуска. Проверьте журнал в ParticipantLab-Data.","ParticipantLab Lite");
+   }
+  }
+ }catch(Exception e){MessageBox.Show("Проверьте, что приложение ещё не запущено и папка доступна для записи.\n"+e.Message,"ParticipantLab Lite");}
+ }
+}
